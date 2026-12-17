@@ -1,0 +1,33 @@
+# mudasirahanger.github.io
+
+The personal site of Mudasir Mehraj: one page in a typewriter face, black and white with one chinar colour.
+
+It's plain HTML, CSS and a little JavaScript, with no build step and no libraries, so GitHub Pages serves it as it is.
+
+## Files
+
+- `index.html` holds the whole page: hero, about, work, projects, toolkit and contact.
+- `css/style.css` holds every style. The colours are at the top, in `:root`.
+- `js/main.js` types the hero line, types each section heading once as it comes into view, closes the phone menu after a pick and runs the Pause button.
+- `assets/chinar.svg` is the still chinar leaf drawing behind the hero, made in code with its outline and veins.
+- `favicon.svg` is the tab icon and the logo beside the name in the header: a black "M" on a white tile, drawn as lines so it needs no font.
+- `assets/og.jpg` is the picture shown when the link is shared.
+- `404.html` is the page GitHub Pages shows for a missing address.
+
+## Changing things
+
+- **Typed phrases:** edit `PHRASES` near the top of `js/main.js`. Also update the hidden sentence next to `#word` in `index.html`, which is what screen readers announce.
+- **Colours:** change `--chinar` and `--glow` in `css/style.css` to recolour the caret and glows. The leaf drawing has its colour inside `assets/chinar.svg`.
+- **Skills band:** the two sliding rows under the hero are plain lists in `index.html` (`.ticker`). Each row lists its skills twice, and the second copy is hidden from screen readers so the loop joins up. Edit both copies the same way. Change `--t` on a row to make it faster or slower.
+- **Marketplaces section:** `js/code.js` runs two effects inspired by laravel.com/php. A canvas band draws a chinar leaf out of the words php·laravel·opencart·envato·kashmir over a field of moving characters. Letters near the cursor glow and move apart, and a tap does the same on touch screens. Below it, a code panel types a PHP if / else, refactors it into a switch, and lights up the OpenCart, Envato or GitHub card that each case returns. Edit the code lines in `IFELSE` and `SWITCH` in that file, and the profile links on the cards in `index.html`.
+- **Platform logos:** the row under Marketplaces is inline SVG in `index.html`. The Shopify, WooCommerce and WordPress marks come from Simple Icons (simpleicons.org, CC0); the logos themselves remain their owners' trademarks. Simple Icons has no OpenCart logo, so that one is a plain cart icon drawn for this site.
+- **Profile links:** the OpenCart card and Contact button link to the OpenCart Marketplace profile, and the Envato card and button link to the CodeCanyon author profile.
+- **Motion:** the typing, the skills band, the character leaf and the code panel move, and the leaf and code only run while on screen. Hovering a row stops it. With "reduce motion" turned on in the system settings, the page shows the first phrase without typing and the skills sit still as a wrapped list. Otherwise the Pause button in the header stops both.
+
+## Publish
+
+1. Create a public repository named `mudasirahanger.github.io`.
+2. Push the contents of this folder to its `main` branch.
+3. Under Settings, then Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+
+The site appears at https://mudasirahanger.github.io a minute or two later.

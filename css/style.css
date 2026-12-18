@@ -289,11 +289,13 @@ a.profile:hover { border-color: var(--ink); }
 
 /* Platforms row under Marketplaces: plain black and white marks */
 .platforms { margin-top: clamp(40px, 6vw, 64px); }
-.logos { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: clip; }
+.logos-label { margin-top: 22px; font-size: .875rem; color: var(--chinar-text); }
+.logos { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: clip; }
 .logos li { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 96px; padding: 16px; color: var(--ink); font-weight: 700; }
 .logos li + li { border-left: 1px solid var(--line); }
 .logos svg { width: 30px; height: 30px; flex: none; fill: currentColor; }
 .logos svg.wide { width: 74px; height: 16px; }
+.logos svg.php { width: 45px; height: 24px; }
 @media (max-width: 720px) {
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos li { min-height: 96px; flex-direction: column; gap: 8px; font-size: .9375rem; }

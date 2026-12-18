@@ -312,6 +312,27 @@ a.profile:hover { border-color: var(--ink); }
 .logos .glyph { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 2px solid currentColor; border-radius: 7px; font-size: 1rem; line-height: 1; }
 /* Two short rows side by side, each with its own label */
 .logo-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(14px, 2.4vw, 24px); }
+/* Each logo shows its real colours: a colour copy fades in over the ink one (.swap),
+   or the ink takes the brand's colour (--brand on the li). With a mouse that happens on
+   hover; touch screens can't hover, so they show the colours from the start. js/main.js adds
+   .ready once a colour copy has loaded, so a missing file never leaves an empty box. */
+.logos .mark { position: relative; display: flex; flex: none; }
+.logos .mark > svg, .logos .mark > .glyph { transition: opacity .35s, color .35s; }
+.logos .tint { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .35s; }
+.logos .ready > :not(.tint) { opacity: 0; }
+.logos .ready > .tint { opacity: 1; }
+.logos li[style*="--brand"] svg { color: var(--brand); }
+@media (hover: hover) {
+  .logos .ready > :not(.tint) { opacity: 1; }
+  .logos .ready > .tint { opacity: 0; }
+  .logos li[style*="--brand"] svg { color: inherit; }
+  .logos li:hover .ready > :not(.tint) { opacity: 0; }
+  .logos li:hover .ready > .tint { opacity: 1; }
+  .logos li[style*="--brand"]:hover svg { color: var(--brand); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logos .mark > svg, .logos .mark > .glyph, .logos .tint { transition: none; }
+}
 @media (max-width: 720px) {
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos li { min-height: 96px; flex-direction: column; gap: 8px; font-size: .9375rem; }

@@ -71,3 +71,9 @@ if (leafCard) {
     leafCard.setAttribute('aria-pressed', String(on));
   });
 }
+
+// Platform logos: show a colour copy only once it has loaded (see .ready in style.css)
+document.querySelectorAll('.logos .tint').forEach((img) => {
+  const ready = () => { if (img.naturalWidth) img.parentElement.classList.add('ready'); };
+  if (img.complete) ready(); else img.addEventListener('load', ready, { once: true });
+});

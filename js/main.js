@@ -60,3 +60,14 @@ function start() {
 if (!reduced.matches) typeHeadings();
 start();
 reduced.addEventListener('change', () => { if (reduced.matches) document.querySelectorAll('.type-on').forEach(h => h.classList.add('typing')); start(); });
+
+// Hero leaf: with a mouse, hover turns it over (CSS). A tap, or Enter or Space, turns it over and back.
+const leafCard = document.querySelector('.leafcard');
+if (leafCard) {
+  const canHover = matchMedia('(hover: hover)');
+  leafCard.addEventListener('click', (e) => {
+    if (canHover.matches && e.detail > 0) return;
+    const on = leafCard.classList.toggle('flipped');
+    leafCard.setAttribute('aria-pressed', String(on));
+  });
+}

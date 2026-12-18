@@ -68,6 +68,9 @@ strong { font-weight: 700; }
 .hero .wrap { pointer-events: none; }
 .hero .wrap > * { pointer-events: auto; }
 .kicker, .hero h1, .typed, .hero .actions { width: fit-content; }
+/* The portrait beside the name: a face in characters on a turning head (js/face.js) */
+.hero-id { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); width: fit-content; }
+.face { flex: none; width: clamp(92px, 11vw, 150px); height: auto; aspect-ratio: 150 / 186; touch-action: manipulation; }
 .leafcard { position: absolute; z-index: 1; right: max(2vw, calc(50% - 720px)); top: 50%; width: min(42vw, 560px); translate: 0 -54%; rotate: -14deg; opacity: .32; padding: 0; border: 0; border-radius: 36%; background: none; color: inherit; cursor: pointer; perspective: 1600px; transition: opacity .6s; -webkit-tap-highlight-color: transparent; }
 .leaf-inner { display: block; position: relative; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.3, .7, .2, 1); }
 .leaf-front, .leaf-back { display: block; width: 100%; height: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -234,6 +237,9 @@ section.block { padding: clamp(72px, 11vw, 128px) 0; border-top: 1px solid var(-
 .client.wide .stage { display: flex; align-items: center; padding: 28px; border-bottom: 0; border-right: 1px solid var(--line); }
 .client.wide .browser { width: 100%; margin: 0; border-bottom: 1px solid #d6d2c9; border-radius: 10px; }
 .client.wide .words { align-self: center; padding: 32px; }
+/* A wide card with a phone view: the phone stands on the stage's floor, beside the browser */
+.client.wide .stage:has(.phone) .browser { margin-right: 12%; }
+.client.wide .phone { right: 28px; bottom: 28px; border-bottom: 5px solid var(--ink); border-radius: 18px; }
 .apps { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
 .apps a, .apps span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: .875rem; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
 .apps a:hover { color: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 3px rgb(22 22 22 / .06), 0 8px 22px -10px var(--glow); }
@@ -244,6 +250,7 @@ section.block { padding: clamp(72px, 11vw, 128px) 0; border-top: 1px solid var(-
   .client.wide { grid-template-columns: 1fr; }
   .client.wide .stage { padding: 22px; border-right: 0; border-bottom: 1px solid var(--line); }
   .client.wide .words { padding: 22px 24px 26px; }
+  .client.wide .phone { right: 16px; bottom: 22px; }
 }
 
 /* Character field that draws a chinar leaf out of code words (canvas, drawn by js/code.js) */
@@ -297,6 +304,14 @@ a.profile:hover { border-color: var(--ink); }
 .logos svg.wide { width: 74px; height: 16px; }
 .logos svg.php { width: 45px; height: 24px; }
 .logos.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.logos.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.logos.one { grid-template-columns: minmax(0, 1fr); }
+.logos svg.aws { width: 44px; height: 27px; }
+.logos svg.net { width: 52px; height: 20px; }
+/* Kiro has no logo here, so it gets a typed letter on a tile, like the site's own "M" */
+.logos .glyph { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 2px solid currentColor; border-radius: 7px; font-size: 1rem; line-height: 1; }
+/* Two short rows side by side, each with its own label */
+.logo-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(14px, 2.4vw, 24px); }
 @media (max-width: 720px) {
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos li { min-height: 96px; flex-direction: column; gap: 8px; font-size: .9375rem; }
@@ -305,6 +320,7 @@ a.profile:hover { border-color: var(--ink); }
   .logos li:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .logos.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos li:last-child:nth-child(odd) { grid-column: 1 / -1; border-left: 0; }
+  .logo-pairs:not(.singles) { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Contact: the one dark part, lit from inside */

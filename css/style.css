@@ -296,12 +296,15 @@ a.profile:hover { border-color: var(--ink); }
 .logos svg { width: 30px; height: 30px; flex: none; fill: currentColor; }
 .logos svg.wide { width: 74px; height: 16px; }
 .logos svg.php { width: 45px; height: 24px; }
+.logos.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 720px) {
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos li { min-height: 96px; flex-direction: column; gap: 8px; font-size: .9375rem; }
   .logos svg.wide { width: 64px; height: 14px; margin-block: 8px; }
   .logos li:nth-child(3) { border-left: 0; }
   .logos li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .logos.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos li:last-child:nth-child(odd) { grid-column: 1 / -1; border-left: 0; }
 }
 
 /* Contact: the one dark part, lit from inside */
